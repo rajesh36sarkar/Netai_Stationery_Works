@@ -1,0 +1,12 @@
+{
+  "firebaseConfig": {
+    "apiKey": "AIzaSyBxavDWJApRR4E43nVyeONzV0H7QvWrn_A",
+    "authDomain": "netai-stationery-works.firebaseapp.com",
+    "projectId": "netai-stationery-works",
+    "storageBucket": "netai-stationery-works.firebasestorage.app",
+    "messagingSenderId": "738008794475",
+    "appId": "1:738008794475:web:da221db80964be77ee382e1:738008794475:web:da221db80964be77ee382e"
+  },
+  "cloudinaryCloudName": "nswpl",
+  "adminUids": ["6IbC4ZhPjTVAYohx5QgVKKyry4Z2"]
+}

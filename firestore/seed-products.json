@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Premium Ruled Notebook",
+    "category": "Notebooks",
+    "description": "High-quality ruled notebook with a durable hardcover, perfect for school and office use.",
+    "images": [
+      { "public_id": "sample1", "url": "https://res.cloudinary.com/demo/image/upload/v1690000000/sample.jpg" }
+    ],
+    "variants": [
+      { "size": "A4", "type": "Hardcover", "pages": 200 },
+      { "size": "A5", "type": "Softcover", "pages": 120 }
+    ],
+    "dynamicFields": [
+      { "key": "Price", "value": "₹120" }
+    ],
+    "badge": "Best Seller",
+    "featured": true,
+    "isActive": true
+  },
+  {
+    "name": "Sketch & Drawing Book",
+    "category": "Drawing Books",
+    "description": "Thick, smooth pages ideal for pencil, charcoal, and light watercolor work.",
+    "images": [
+      { "public_id": "sample2", "url": "https://res.cloudinary.com/demo/image/upload/v1690000000/sample.jpg" }
+    ],
+    "variants": [
+      { "size": "A4", "type": "Spiral", "pages": 60 }
+    ],
+    "dynamicFields": [
+      { "key": "Price", "value": "₹95" }
+    ],
+    "badge": "New",
+    "featured": true,
+    "isActive": true
+  },
+  {
+    "name": "Corporate Diary",
+    "category": "Diaries",
+    "description": "Elegant corporate diary with ribbon bookmark and pen loop, ideal for gifting.",
+    "images": [
+      { "public_id": "sample3", "url": "https://res.cloudinary.com/demo/image/upload/v1690000000/sample.jpg" }
+    ],
+    "variants": [
+      { "size": "A5", "type": "Hardcover", "pages": 300 }
+    ],
+    "dynamicFields": [
+      { "key": "Price", "value": "₹250" }
+    ],
+    "badge": "Premium",
+    "featured": true,
+    "isActive": true
+  }
+]

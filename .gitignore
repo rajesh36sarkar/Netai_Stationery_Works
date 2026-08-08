@@ -1,0 +1,3 @@
+.env
+migration/mongodb-to-firestore.config.json
+migration/firebase-service-account.json

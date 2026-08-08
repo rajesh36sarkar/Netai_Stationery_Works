@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+<title>Admin Login | NSWPL</title>
+<link rel="icon" type="image/png" href="../assets/images/NSWPL_Logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="../assets/css/output.css" />
+<style>
+@keyframes loginPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-45%,-45%) scale(1.15)}}
+@keyframes loginSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.login-card{animation:loginSlideUp .5s ease-out}
+.login-glow{animation:loginPulse 12s ease-in-out infinite}
+.custom-input{padding:14px 16px;border-radius:12px;border:2px solid #e5e7eb;background:#f9fafb;font-size:.95rem;transition:all .2s}
+.custom-input:focus{border-color:#E09C27 !important;background:#fff !important;box-shadow:0 0 0 4px rgba(224,156,39,0.15) !important;outline:0}
+.login-btn{transition:all .3s ease}
+.login-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 20px rgba(224,156,39,0.3)}
+.back-link:hover{color:#E09C27 !important}
+</style>
+</head>
+<body>
+<div class="flex items-center justify-center relative overflow-hidden" style="min-height:100vh;background:linear-gradient(135deg,#E09C27 0%,#E5CD2F 100%);padding:20px">
+  <div class="login-glow absolute pointer-events-none" style="top:50%;left:50%;width:200%;height:200%;background:radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%)"></div>
+
+  <div class="login-card relative bg-white rounded-[24px] w-full z-[1]" style="max-width:420px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)">
+    <div class="text-center pt-5 pb-3 px-4">
+      <div class="font-bold mb-2 text-3xl" style="background:linear-gradient(135deg,#E09C27,#E5CD2F);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px">NSWPL</div>
+      <h2 class="font-display font-semibold mb-2 text-2xl" style="color:#111827">Admin Portal</h2>
+      <p class="text-muted mb-0 text-sm">Sign in to manage your store</p>
+    </div>
+
+    <form id="loginForm" class="px-4 pb-4">
+      <div id="loginError" class="hidden mb-3 py-2 px-3 text-sm rounded-xl" style="background:#f8d7da;color:#842029"></div>
+
+      <div class="mb-3">
+        <label for="email" class="font-medium block mb-1 text-sm" style="color:#374151">Email Address</label>
+        <input type="email" id="email" required placeholder="admin@nswpl.com" class="custom-input w-full" />
+      </div>
+      <div class="mb-4">
+        <label for="password" class="font-medium block mb-1 text-sm" style="color:#374151">Password</label>
+        <input type="password" id="password" required placeholder="••••••••" class="custom-input w-full" />
+      </div>
+
+      <button type="submit" id="loginBtn" class="login-btn w-full font-semibold text-white border-0 rounded-xl py-3.5" style="background:linear-gradient(135deg,#E09C27,#E5CD2F)">
+        <span id="loginBtnLabel">Sign In</span>
+      </button>
+
+      <div class="flex items-center gap-3 my-4">
+        <div class="flex-1 h-px" style="background:#e5e7eb"></div>
+        <span class="text-xs text-muted">OR</span>
+        <div class="flex-1 h-px" style="background:#e5e7eb"></div>
+      </div>
+
+      <button type="button" id="googleLoginBtn" class="login-btn w-full font-medium rounded-xl py-3 flex items-center justify-center gap-3 border-2" style="border-color:#e5e7eb;color:#374151;background:#fff">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.85 2.09-1.8 2.73v2.27h2.92c1.71-1.57 2.68-3.88 2.68-6.64z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.17l-2.92-2.27c-.81.54-1.85.86-3.04.86-2.34 0-4.32-1.58-5.03-3.71H.96v2.33C2.44 15.98 5.48 18 9 18z"/><path fill="#FBBC05" d="M3.97 10.71c-.18-.54-.28-1.11-.28-1.71s.1-1.17.28-1.71V4.96H.96A8.996 8.996 0 000 9c0 1.45.35 2.83.96 4.04l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.59-2.59C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
+        Sign in with Google
+      </button>
+
+      <p class="text-center mt-3 text-muted text-xs">Use the admin email/password you created in Firebase Authentication, or sign in with an allowlisted Google account.</p>
+    </form>
+
+    <div class="text-center py-3 px-4 border-t">
+      <a href="../index.html" class="back-link no-underline inline-flex items-center gap-1 text-sm font-medium" style="color:#6b7280">&larr; Back to Store</a>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="../assets/js/firebase-config.js"></script>
+<script type="module" src="../assets/js/admin/login.js"></script>
+</body>
+</html>

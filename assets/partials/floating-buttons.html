@@ -1,0 +1,53 @@
+<button
+  id="backToTop"
+  class="back-to-top"
+  aria-label="Back to top"
+  title="Back to top"
+>
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+<style>
+  @media (max-width: 768px) {
+    .back-to-top {
+      display: none !important;
+    }
+  }
+</style>
+<div class="floating-buttons">
+  <button
+    onclick="
+      NSWPL.openWhatsApp(NSWPL.WHATSAPP_NUMBERS.primary, NSWPL.DEFAULT_MESSAGE)
+    "
+    class="flex items-center justify-center rounded-full border-0 shadow-lg text-white transition-all hover:scale-105"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp"
+    style="
+      width: clamp(40px, 5vw, 40px);
+      height: clamp(40px, 5vw, 40px);
+      background: #25d366;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    "
+  >
+    <i
+      class="fa-brands fa-whatsapp"
+      style="font-size: clamp(22px, 3.5vw, 26px)"
+    ></i>
+  </button>
+  <button
+    onclick="NSWPL.makeCall(NSWPL.PHONE_NUMBERS.primary)"
+    class="flex items-center justify-center rounded-full border-0 shadow-lg text-white 4ransition-all hover:scale-105"
+    aria-label="Call us"
+    title="Call us"
+    style="
+      width: clamp(40px, 5vw, 40px);
+      height: clamp(40px, 5vw, 40px);
+      background: #e09c27;
+      box-shadow: 0 8px 25px rgba(224, 156, 39, 0.4);
+    "
+  >
+    <i
+      class="fa-solid fa-phone"
+      style="font-size: clamp(22px, 3.5vw, 26px)"
+    ></i>
+  </button>
+</div>

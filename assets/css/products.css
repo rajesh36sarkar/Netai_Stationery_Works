@@ -1,0 +1,65 @@
+/* Product cards use compact type at narrow and six-column widths. */
+#productsGrid .product-card .p-4 {
+  padding: 0.75rem;
+}
+
+#productsGrid .product-card h3 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+#productsGrid .product-card p {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+}
+
+#productsGrid .product-card .text-xs,
+#productsGrid .product-card .text-\[11px\] {
+  font-size: 0.5625rem;
+}
+
+#productsGrid .product-card .text-lg {
+  font-size: 0.8125rem;
+}
+
+#productsGrid .product-card button {
+  font-size: 0.625rem;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  #productsGrid .product-card .p-4 {
+    padding: 1rem;
+  }
+
+  #productsGrid .product-card h3 {
+    font-size: 0.9375rem;
+  }
+
+  #productsGrid .product-card p {
+    font-size: 0.75rem;
+  }
+
+  #productsGrid .product-card .text-xs,
+  #productsGrid .product-card .text-\[11px\] {
+    font-size: 0.625rem;
+  }
+
+  #productsGrid .product-card .text-lg {
+    font-size: 0.875rem;
+  }
+
+  #productsGrid .product-card button {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid-shell {
+    max-width: 1600px;
+  }
+
+  #productsGrid.grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 0.5rem;
+  }
+}

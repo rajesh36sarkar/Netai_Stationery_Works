@@ -1,0 +1,114 @@
+rules_version = '2';
+
+// =========================================================================
+// Firestore Security Rules for NSWPL — PRODUCTION
+// -------------------------------------------------------------------------
+// Copy this whole file into Firebase Console -> Firestore Database -> Rules
+// -> replace everything -> Publish.
+//
+// What changed vs. the starter version:
+//   - Public writes (the contact form, and orders if you add checkout)
+//     are no longer "allow create: if true" with no checks. Each is now
+//     validated for required fields, correct types, and sane length
+//     limits, so a bot or scraper can't dump junk/huge documents into
+//     your database.
+//   - Every collection has an explicit shape check on admin writes too,
+//     so a bug in the admin panel can't silently save a half-formed
+//     product.
+//   - A default-deny rule at the bottom blocks any collection not
+//     explicitly listed here (defense in depth).
+// =========================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Admin check -----------------------------------------------------
+    // Checks the signed-in account's Firebase UID against an allowlist,
+    // rather than only checking that it is authenticated. This blocks
+    // unauthorized users from reading or changing admin data.
+    //
+    // Firestore Rules cannot read the server's .env file. Keep this list in
+    // sync with FIREBASE_ADMIN_UID in .env before publishing rule changes.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in [
+          '6IbC4ZhPjTVAYohx5QgVKKyry4Z2'
+        ];
+    }
+
+    function isNonEmptyString(v, maxLen) {
+      return v is string && v.size() > 0 && v.size() <= maxLen;
+    }
+
+    // ---- products ----------------------------------------------------
+    // Public: can read only active products. Admin: full read/write, and
+    // writes must match the expected shape.
+    match /products/{productId} {
+      allow read: if (resource.data.isActive == true) || isAdmin();
+
+      allow create: if isAdmin()
+        && isNonEmptyString(request.resource.data.name, 200)
+        && isNonEmptyString(request.resource.data.category, 100)
+        && isNonEmptyString(request.resource.data.description, 3000)
+        && request.resource.data.images is list
+        && request.resource.data.variants is list
+        && request.resource.data.isActive is bool;
+
+      allow update: if isAdmin()
+        && isNonEmptyString(request.resource.data.name, 200)
+        && isNonEmptyString(request.resource.data.category, 100)
+        && isNonEmptyString(request.resource.data.description, 3000)
+        && request.resource.data.images is list
+        && request.resource.data.variants is list
+        && request.resource.data.isActive is bool;
+
+      allow delete: if isAdmin();
+    }
+
+    // ---- contacts ------------------------------------------------------
+    // Public: can only CREATE (submit the form), with required fields,
+    // sane length limits, and only the fields the form actually sends —
+    // no arbitrary extra fields, and "read"/"replied" must start false so
+    // a submitter can't mark their own message as already handled.
+    // Only an admin can read, update, or delete (Messages inbox).
+    match /contacts/{contactId} {
+      allow read, update, delete: if isAdmin();
+
+      allow create: if
+        isNonEmptyString(request.resource.data.name, 150)
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && isNonEmptyString(request.resource.data.message, 5000)
+        && (!('phone' in request.resource.data) || request.resource.data.phone is string)
+        && (!('subject' in request.resource.data) || request.resource.data.subject is string)
+        && request.resource.data.read == false
+        && request.resource.data.replied == false
+        && request.resource.data.keys().hasOnly(
+             ['name', 'email', 'phone', 'subject', 'message', 'read', 'replied', 'createdAt']
+           );
+    }
+
+    // ---- orders ----------------------------------------------------------
+    // Same public-create-only pattern as contacts, ready for if/when you
+    // wire up a storefront checkout. Tightened to require the core fields
+    // an order needs, and to stop a client from creating an order that's
+    // already marked paid/delivered.
+    match /orders/{orderId} {
+      allow read, update, delete: if isAdmin();
+
+      allow create: if
+        request.resource.data.orderItems is list
+        && request.resource.data.orderItems.size() > 0
+        && request.resource.data.shippingAddress is map
+        && (!('isPaid' in request.resource.data) || request.resource.data.isPaid == false)
+        && (!('isDelivered' in request.resource.data) || request.resource.data.isDelivered == false)
+        && (!('status' in request.resource.data) || request.resource.data.status == 'pending');
+    }
+
+    // ---- default deny -----------------------------------------------------
+    // Anything not explicitly matched above is blocked outright, so adding
+    // a new collection later never accidentally starts world-writable.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

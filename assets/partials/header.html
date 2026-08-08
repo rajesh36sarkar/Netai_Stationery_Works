@@ -1,0 +1,76 @@
+<header class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-primary/10">
+  <div class="max-w-container-lg mx-auto flex items-center justify-between px-5 py-2.5">
+    <!-- Brand -->
+    <a href="index.html" class="flex items-center py-0">
+      <img src="assets/images/logoWithNSWPL.png" alt="NSWPL Logo" class="h-[50px] w-auto transition-transform duration-200 hover:scale-[1.02]" />
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center justify-center gap-1" data-nav>
+      <a href="index.html" data-page="home" class="nav-link font-semibold rounded-full px-3 py-2 text-[1rem] text-[#2c3e50] hover:text-primary transition-all duration-200">Home</a>
+      <a href="about.html" data-page="about" class="nav-link font-semibold rounded-full px-3 py-2 text-[1rem] text-[#2c3e50] hover:text-primary transition-all duration-200">About</a>
+      <a href="services.html" data-page="services" class="nav-link font-semibold rounded-full px-3 py-2 text-[1rem] text-[#2c3e50] hover:text-primary transition-all duration-200">Services</a>
+      <a href="products.html" data-page="products" class="nav-link font-semibold rounded-full px-3 py-2 text-[1rem] text-[#2c3e50] hover:text-primary transition-all duration-200">Products</a>
+      <a href="contact.html" data-page="contact" class="nav-link font-semibold rounded-full px-3 py-2 text-[1rem] text-[#2c3e50] hover:text-primary transition-all duration-200">Contact</a>
+    </nav>
+
+    <!-- Social + Mobile Toggle -->
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex items-center gap-1">
+        <a href="https://www.facebook.com/share/1HxoyMiKf8/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+           class="social-icon hover:text-[#1877f2] hover:bg-[#1877f214] hover:border-[#1877f233]">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/netaistationery?igsh=em0xajE5a2FkbmF2" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+           class="social-icon hover:text-[#e4405f] hover:bg-[#e4405f14] hover:border-[#e4405f33]">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/919830770400?text=Hi%2C%20I%20would%20like%20to%20talk%20with%20you" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+           class="social-icon hover:text-[#25d366] hover:bg-[#25d36614] hover:border-[#25d36633]">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="menuToggleBtn" class="lg:hidden p-2 rounded-lg bg-transparent hover:bg-primary/10 transition-colors" aria-label="Menu">
+        <div class="flex flex-col items-center justify-center gap-[6px] w-[35px] h-[35px]">
+          <span class="block w-[28px] h-[3px] bg-primary rounded"></span>
+          <span class="block w-[28px] h-[3px] bg-primary rounded"></span>
+          <span class="block w-[28px] h-[3px] bg-primary rounded"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Offcanvas Menu -->
+  <div id="mobileMenuOverlay" class="hidden fixed inset-0 bg-black/40 z-[60]"></div>
+  <div id="mobileMenu" class="fixed top-0 right-0 h-full w-[300px] max-w-[85vw] bg-white z-[70] shadow-xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-4 py-4 border-b">
+      <img src="assets/images/logoWithNSWPL.png" alt="NSWPL Logo" class="h-[40px]" />
+      <button id="menuCloseBtn" class="text-2xl leading-none px-2 text-[#2c3e50]" aria-label="Close">&times;</button>
+    </div>
+    <nav class="flex flex-col gap-2 mt-3 px-3" data-nav-mobile>
+      <a href="index.html" data-page="home" class="nav-link-mobile font-semibold rounded-lg px-3 py-3 text-[1.1rem] text-[#2c3e50]">Home</a>
+      <a href="about.html" data-page="about" class="nav-link-mobile font-semibold rounded-lg px-3 py-3 text-[1.1rem] text-[#2c3e50]">About</a>
+      <a href="services.html" data-page="services" class="nav-link-mobile font-semibold rounded-lg px-3 py-3 text-[1.1rem] text-[#2c3e50]">Services</a>
+      <a href="products.html" data-page="products" class="nav-link-mobile font-semibold rounded-lg px-3 py-3 text-[1.1rem] text-[#2c3e50]">Products</a>
+      <a href="contact.html" data-page="contact" class="nav-link-mobile font-semibold rounded-lg px-3 py-3 text-[1.1rem] text-[#2c3e50]">Contact</a>
+    </nav>
+    <div class="flex gap-2 mt-4 pt-3 mx-3 border-t">
+      <a href="https://www.facebook.com/share/1HxoyMiKf8/" target="_blank" rel="noopener noreferrer" class="w-[42px] h-[42px] rounded-lg flex items-center justify-center text-white text-lg" style="background:#1877f2">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+      <a href="https://www.instagram.com/netaistationery?igsh=em0xajE5a2FkbmF2" target="_blank" rel="noopener noreferrer" class="w-[42px] h-[42px] rounded-lg flex items-center justify-center text-white text-lg" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/919830770400?text=Hi%2C%20I%20would%20like%20to%20talk%20with%20you" target="_blank" rel="noopener noreferrer" class="w-[42px] h-[42px] rounded-lg flex items-center justify-center text-white text-lg" style="background:#25d366">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+  </div>
+</header>
+<div style="height:70px"></div>
+<style>
+  .nav-link.active-page { color: #E09C27 !important; background: rgba(224,156,39,0.08); }
+  .nav-link-mobile.active-page { color: #E09C27 !important; background: rgba(224,156,39,0.1); }
+</style>

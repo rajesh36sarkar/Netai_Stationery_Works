@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+<title>Our Products | Netai Stationery Works Pvt. Ltd.</title>
+<meta name="description" content="Discover our wide range of high-quality notebooks, drawing books, and custom stationery solutions." />
+<link rel="icon" type="image/png" href="assets/images/NSWPL_Logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="assets/css/output.css" />
+<link rel="stylesheet" href="assets/css/hero.css" />
+<link rel="stylesheet" href="assets/css/products.css" />
+<style>
+html{scroll-behavior:smooth}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}60%{transform:translateY(-5px)}}
+.hero-parallax{background:linear-gradient(135deg,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0.4) 100%), url('assets/images/bg1.jpeg') center/cover no-repeat;background-attachment:fixed}
+@media (max-width:768px){.hero-parallax{background-attachment:scroll}}
+@media (max-height:500px){.hero-parallax{background-attachment:scroll}}
+@media (max-width:900px) and (orientation:landscape){.hero-parallax{min-height:auto !important;padding-top:90px;padding-bottom:50px}}
+.filter-bar{position:sticky;top:70px;z-index:20}
+.product-card{transition:all .3s ease;box-shadow:0 4px 12px rgba(0,0,0,0.05);cursor:pointer}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(224,156,39,0.2)}
+.product-card:hover .quick-view-overlay{opacity:1}
+.product-card:hover .quick-view-btn{transform:translateY(0)}
+.quick-view-overlay{opacity:0;transition:opacity .3s}
+.quick-view-btn{transform:translateY(20px);transition:all .3s}
+.stat-hover{transition:all .3s}
+.stat-hover:hover{transform:translateY(-5px)}
+#productModal{display:none}
+#productModal.open{display:flex}
+.thumb-active{border:3px solid #E09C27 !important;opacity:1 !important}
+</style>
+</head>
+<body data-page="products">
+<div id="preloader" class="loading-screen">
+  <img class="loading-logo" src="assets/images/NSWPL_Logo.png" alt="Loading..." />
+  <div style="color:#e09c27;margin-top:15px;font-size:14px">Loading Netai Stationery...</div>
+  <div class="loading-ink-line"></div>
+</div>
+
+<div id="site-header"></div>
+
+<main>
+  <!-- Hero -->
+  <div class="relative hero-image-wrap overflow-hidden" style="background-image:url('assets/images/bg1.jpeg')">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative z-[2] flex items-center justify-center h-full">
+      <div class="hero-copy text-center text-white px-3 max-w-[800px] animate-on-scroll animate-in">
+        <span class="hero-eyebrow inline-block px-4 py-2 mb-3 rounded-full font-semibold uppercase tracking-[2px]">Our Collection</span>
+        <h1 class="font-display font-semibold mb-3" style="text-shadow:2px 2px 12px rgba(0,0,0,0.5)">Premium Stationery Products</h1>
+        <p class="mb-0" style="text-shadow:1px 1px 6px rgba(0,0,0,0.4)">Discover our wide range of high-quality notebooks, drawing books, and custom stationery solutions</p>
+      </div>
+    </div>
+    <div class="hero-scroll absolute bottom-0 left-1/2 -translate-x-1/2 mb-4 text-white text-center z-[2]">
+      <span class="text-sm opacity-75">Scroll to explore</span>
+      <div class="mt-2 mx-auto w-[2px] h-[40px] bg-primary" style="animation:heroBounce 2s infinite"></div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar bg-white py-3 border-b">
+    <div class="max-w-container-lg mx-auto px-5 flex items-center gap-3 flex-wrap">
+      <div class="flex-1 relative" style="min-width:280px">
+        <i class="fa-solid fa-search absolute top-1/2 -translate-y-1/2 left-4" style="color:#9ca3af"></i>
+        <input id="searchInput" type="text" placeholder="Search products..." aria-label="Search products" class="rounded-full pl-10 pr-10 py-2 w-full outline-none focus:border-primary transition-shadow" style="border:2px solid #e5e7eb" onfocus="this.style.boxShadow='0 0 0 3px rgba(224,156,39,0.15)'" onblur="this.style.boxShadow='none'" />
+        <button id="clearSearchBtn" class="hidden absolute top-1/2 -translate-y-1/2 right-3 text-muted"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="categoryFilters" class="flex gap-2 flex-wrap"></div>
+      <div class="flex gap-1 bg-gray-100 rounded-full p-1">
+        <button id="gridViewBtn" class="w-9 h-9 rounded-full flex items-center justify-center text-white" style="background:linear-gradient(135deg,#E09C27,#E5CD2F)"><i class="fa-solid fa-border-all"></i></button>
+        <button id="listViewBtn" class="w-9 h-9 rounded-full flex items-center justify-center text-muted"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <section class="py-5">
+    <div class="product-grid-shell max-w-container-lg mx-auto px-5">
+      <div id="loadingState" class="text-center py-5">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
+        <p class="text-muted mt-3">Loading Products...</p>
+      </div>
+      <div id="emptyState" class="hidden text-center py-5">
+        <i class="fa-solid fa-box text-[64px] mb-3" style="color:#d1d5db"></i>
+        <h3 class="font-bold text-dark">No Products Found</h3>
+        <p class="text-muted">Try adjusting your search or category filter</p>
+      </div>
+      <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-5" style="background:#f8f9fa">
+    <div class="max-w-container-lg mx-auto px-5">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3 py-1 mb-3 rounded-full uppercase font-semibold text-primary text-[13px]" style="background:rgba(224,156,39,0.1)">Why Choose Us</span>
+        <h2 class="font-bold mb-2 text-dark" style="font-size:clamp(1.8rem,5vw,2.5rem)">Need Custom Solutions?</h2>
+        <p class="text-muted">We specialize in creating tailored products that meet your specific requirements</p>
+      </div>
+      <div class="stagger-grid grid md:grid-cols-3 gap-4">
+        <div class="text-center p-4 bg-white rounded-2xl shadow-sm"><div class="text-5xl mb-4">💡</div><h3 class="font-bold mb-3 text-dark">Concept Development</h3><p class="text-muted">We work with you to develop innovative product concepts that align with your brand and objectives.</p></div>
+        <div class="text-center p-4 bg-white rounded-2xl shadow-sm"><div class="text-5xl mb-4">🎨</div><h3 class="font-bold mb-3 text-dark">Customization</h3><p class="text-muted">Tailor our existing products with your branding, colors, materials, and specific requirements.</p></div>
+        <div class="text-center p-4 bg-white rounded-2xl shadow-sm"><div class="text-5xl mb-4">🏭</div><h3 class="font-bold mb-3 text-dark">Bulk Manufacturing</h3><p class="text-muted">Large-scale production capabilities to meet high-volume requirements with consistent quality.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality -->
+  <section class="py-5">
+    <div class="max-w-container-lg mx-auto px-5 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block px-3 py-1 mb-3 rounded-full uppercase font-semibold text-primary text-[13px]" style="background:rgba(224,156,39,0.1)">Our Commitment</span>
+        <h2 class="font-bold mb-3 text-dark" style="font-size:clamp(1.5rem,4vw,2rem)">Quality at the Heart of Everything We Do</h2>
+        <p class="text-muted mb-4">We are committed to delivering products that not only meet but exceed your expectations.</p>
+        <ul class="space-y-2 text-[15px]" style="color:#2c2c2c">
+          <li class="flex items-center gap-2 py-2"><i class="fa-solid fa-circle-check text-primary text-lg"></i>Premium materials sourced from trusted suppliers</li>
+          <li class="flex items-center gap-2 py-2"><i class="fa-solid fa-circle-check text-primary text-lg"></i>Rigorous quality control at every stage of production</li>
+          <li class="flex items-center gap-2 py-2"><i class="fa-solid fa-circle-check text-primary text-lg"></i>Adherence to international quality standards</li>
+          <li class="flex items-center gap-2 py-2"><i class="fa-solid fa-circle-check text-primary text-lg"></i>Continuous improvement in processes and products</li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="stat-hover text-center p-3 rounded-2xl" style="background:#f8f9fa"><div class="text-4xl mb-3 text-primary"><i class="fa-solid fa-star"></i></div><h3 class="font-bold mb-1 text-dark">100%</h3><p class="mb-0 text-muted text-sm">Quality Assurance</p></div>
+        <div class="stat-hover text-center p-3 rounded-2xl" style="background:#f8f9fa"><div class="text-4xl mb-3 text-primary"><i class="fa-solid fa-box"></i></div><h3 class="font-bold mb-1 text-dark">500+</h3><p class="mb-0 text-muted text-sm">Products Delivered</p></div>
+        <div class="stat-hover text-center p-3 rounded-2xl" style="background:#f8f9fa"><div class="text-4xl mb-3 text-primary"><i class="fa-solid fa-circle-check"></i></div><h3 class="font-bold mb-1 text-dark">50+</h3><p class="mb-0 text-muted text-sm">Happy Clients</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<div id="floating-buttons"></div>
+
+<!-- Product Detail Modal -->
+<div id="productModal" class="fixed inset-0 items-center justify-center p-3 z-[1000]" style="background:rgba(0,0,0,0.6);backdrop-filter:blur(8px)">
+  <div id="productModalCard" class="bg-white rounded-2xl overflow-hidden relative grid md:grid-cols-2" style="max-width:1000px;width:95%;max-height:90vh;overflow-y:auto">
+    <button id="closeModalBtn" class="absolute top-0 right-0 m-3 w-10 h-10 rounded-full flex items-center justify-center bg-white z-10 text-2xl leading-none" style="box-shadow:0 4px 15px rgba(0,0,0,0.1)">&times;</button>
+    <div class="p-4" style="background:#f8f9fa">
+      <div class="rounded-2xl overflow-hidden mb-3 bg-white flex items-center justify-center" style="aspect-ratio:1;max-height:400px">
+        <img id="modalMainImage" src="" alt="" class="max-w-full max-h-full object-contain" />
+      </div>
+      <div id="modalThumbnails" class="flex gap-2 flex-wrap justify-center"></div>
+    </div>
+    <div class="p-4">
+      <span id="modalCategory" class="inline-block mb-2 px-2 py-1 rounded-full text-xs font-semibold" style="background:rgba(224,156,39,0.15);color:#E09C27"></span>
+      <h2 id="modalName" class="font-bold mb-3 text-dark text-2xl"></h2>
+      <p id="modalDescription" class="text-muted mb-4"></p>
+      <h4 class="font-semibold mb-3 text-dark text-[16px]">Available Variants</h4>
+      <table class="w-full mb-4 text-sm"><thead><tr class="text-left border-b"><th class="pb-2">Size</th><th class="pb-2">Type</th><th class="pb-2">Pages</th></tr></thead><tbody id="modalVariants"></tbody></table>
+      <div id="modalDynamicFields" class="mb-4"></div>
+      <div class="flex gap-3 mt-4">
+        <a href="contact.html" class="flex-1 text-center rounded-xl font-semibold text-white px-4 py-3 transition-all hover:-translate-y-0.5" style="background:linear-gradient(135deg,#E09C27,#E5CD2F)">Request Inquiry</a>
+        <a href="contact.html" class="flex-1 text-center rounded-xl font-semibold px-4 py-3 border-2 hover:bg-primary hover:text-white transition-all" style="border-color:#E09C27;color:#E09C27">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/js/firebase-config.js"></script>
+<script type="module" src="assets/js/utils.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/pages/products.js"></script>
+</body>
+</html>
